@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gerenciamento de Senhas - Documentação - SENAC</title>
+    <style>
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            line-height: 1.6;
+            max-width: 21cm;
+            margin: 0 auto;
+            padding: 2cm;
+            background: white;
+            color: #000;
+        }
+        h1 {
+            color: #FF6B35;
+            font-size: 28pt;
+            border-bottom: 3px solid #FF6B35;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        h2 {
+            color: #0066CC;
+            font-size: 20pt;
+            margin-top: 30px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+        h3 {
+            color: #1e3a8a;
+            font-size: 16pt;
+            margin-top: 20px;
+        }
+        h4 {
+            color: #1e293b;
+            font-size: 14pt;
+            margin-top: 15px;
+        }
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 10pt;
+        }
+        pre {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #FF6B35;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 10pt;
+        }
+        ul, ol {
+            margin-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #FF6B35;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .note {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .warning {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .success {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .page-break {
+            page-break-after: always;
+        }
+        @media print {
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>📋 Sistema de Gerenciamento de Senhas - SENAC</h1>
+
+<p><strong>Versão:</strong> 1.0.0<br>
+<strong>Última Atualização:</strong> Outubro 2025<br>
+<strong>Tecnologias:</strong> Next.js 15, React 19, Supabase, TypeScript, Tailwind CSS v4</p>
+
+<div class="success">
+<strong>✅ Sistema Funcional e Pronto para Uso</strong><br>
+Todas as funcionalidades implementadas, testadas e em produção. Integração Supabase configurada e logo SENAC adicionado.
+</div>
+
+<div class="page-break"></div>
+
+<h2>📖 Índice</h2>
+
+<ol>
+    <li><a href="#visao-geral">Visão Geral</a></li>
+    <li><a href="#estrutura">Estrutura do Projeto</a></li>
+    <li><a href="#instalacao">Instalação e Configuração</a></li>
+    <li><a href="#uso">Como Usar o Sistema</a></li>
+    <li><a href="#modificacao">Guia de Modificação</a></li>
+    <li><a href="#banco">Banco de Dados</a></li>
+    <li><a href="#deploy">Deploy e Produção</a></li>
+    <li><a href="#problemas">Solução de Problemas</a></li>
+</ol>
+
+<div class="page-break"></div>
+
+<h2 id="visao-geral">1. Visão Geral</h2>
+
+<p>Sistema completo de gerenciamento de senhas para atendimento do SENAC, permitindo:</p>
+
+<ul>
+    <li>✅ Geração de senhas normais e prioritárias</li>
+    <li>✅ Painel administrativo para controle</li>
+    <li>✅ Display público para visualização</li>
+    <li>✅ Sistema de relatórios e estatísticas</li>
+    <li>✅ Autenticação segura</li>
+    <li>✅ Integração com Supabase (PostgreSQL)</li>
+    <li>✅ Logo SENAC oficial integrado</li>
+    <li>✅ Notificações sonoras e por voz</li>
+    <li>✅ Impressão térmica de senhas</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h2 id="estrutura">2. Estrutura do Projeto</h2>
+
+<h3>Organização de Pastas</h3>
+
+<pre>
+sistemasenhas3/
+├── app/                          # Páginas e rotas
+│   ├── page.tsx                  # Página inicial (geração de senhas)
+│   ├── painel-admin/             # Painel administrativo
+│   │   └── page.tsx
+│   ├── display/                  # Display público
+│   │   └── page.tsx
+│   ├── relatorios/               # Relatórios
+│   │   └── page.tsx
+│   ├── gerar-senha/              # Gerar Senha
+│   │   └── page.tsx
+│   ├── api/                      # API Routes
+│   │   ├── senhas/               # Endpoints de senhas
+│   │   └── estatisticas/         # Endpoints de estatísticas
+│   ├── layout.tsx                # Layout principal
+│   └── globals.css               # Estilos globais
+│
+├── components/                   # Componentes React
+│   ├── senha-display.tsx         # Display de senhas
+│   ├── senha-generator.tsx       # Gerador de senhas
+│   ├── admin-panel.tsx           # Painel admin
+│   ├── reports-dashboard.tsx     # Dashboard de relatórios
+│   └── ui/                       # Componentes UI (shadcn)
+│
+├── lib/                          # Bibliotecas e utilitários
+│   ├── supabase.ts               # Cliente Supabase
+│   ├── auth.ts                   # Autenticação
+│   └── utils.ts                  # Funções utilitárias
+│
+├── scripts/                      # Scripts SQL
+│   └── create-senhas-table.sql   # Criação de tabelas
+│
+└── public/                       # Arquivos estáticos
+    └── senac-logo.png            # Logo do sistema SENAC
+</pre>
+
+<h3>Arquivos Principais</h3>
+
+<table>
+    <tr>
+        <th>Arquivo</th>
+        <th>Função</th>
+    </tr>
+    <tr>
+        <td><code>app/page.tsx</code></td>
+        <td>Página inicial com geração de senhas</td>
+    </tr>
+    <tr>
+        <td><code>app/painel-admin/page.tsx</code></td>
+        <td>Interface administrativa completa</td>
+    </tr>
+    <tr>
+        <td><code>app/api/senhas/route.ts</code></td>
+        <td>API para CRUD de senhas</td>
+    </tr>
+    <tr>
+        <td><code>lib/supabase.ts</code></td>
+        <td>Configuração do banco de dados</td>
+    </tr>
+    <tr>
+        <td><code>lib/auth.ts</code></td>
+        <td>Sistema de autenticação</td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<h2 id="instalacao">3. Instalação e Configuração</h2>
+
+<h3>Pré-requisitos</h3>
+
+<ul>
+    <li>Node.js 18+ instalado</li>
+    <li>Conta no Supabase (gratuita)</li>
+    <li>Editor de código (VS Code recomendado)</li>
+</ul>
+
+<h3>Passo 1: Baixar o Projeto</h3>
+
+<p>No v0, clique nos três pontos (⋮) e selecione "Download ZIP"</p>
+
+<h3>Passo 2: Instalar Dependências</h3>
+
+<pre>
+cd sistemasenhas3
+npm install
+</pre>
+
+<h3>Passo 3: Configurar Variáveis de Ambiente</h3>
+
+<p>Crie um arquivo <code>.env.local</code> na raiz do projeto:</p>
+
+<pre>
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=sua_url_do_supabase
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sua_chave_anonima
+SUPABASE_SERVICE_ROLE_KEY=sua_chave_de_servico
+
+# PostgreSQL
+POSTGRES_URL=sua_url_do_postgres
+</pre>
+
+<div class="note">
+<strong>📝 Nota:</strong> As variáveis já estão configuradas se você usar o deploy direto do v0 para Vercel.
+</div>
+
+<h3>Passo 4: Executar o Banco de Dados</h3>
+
+<p>Execute o script SQL no Supabase ou através do v0:</p>
+
+<pre>
+-- O arquivo scripts/create-senhas-table.sql será executado automaticamente
+</pre>
+
+<h3>Passo 5: Iniciar o Servidor</h3>
+
+<pre>
+# Desenvolvimento
+npm run dev
+
+# Produção
+npm run build
+npm start
+</pre>
+
+<p>Acesse: <code>http://localhost:3000</code></p>
+
+<div class="page-break"></div>
+
+<h2 id="uso">4. Como Usar o Sistema</h2>
+
+<h3>4.1 Geração de Senhas (Página Inicial)</h3>
+
+<p><strong>Acesso:</strong> <code>/</code> (página inicial)</p>
+
+<ol>
+    <li>Cliente acessa a página inicial</li>
+    <li>Escolhe entre "Senha Normal" ou "Senha Prioritária"</li>
+    <li>Clica no botão correspondente</li>
+    <li>Sistema gera e exibe a senha</li>
+    <li>Senha é salva automaticamente no banco</li>
+</ol>
+
+<h4>Formato das Senhas</h4>
+
+<ul>
+    <li><strong>Normal:</strong> N001, N002, N003...</li>
+    <li><strong>Prioritária:</strong> P001, P002, P003...</li>
+</ul>
+
+<h3>4.2 Painel Administrativo</h3>
+
+<p><strong>Acesso:</strong> <code>/painel-admin</code></p>
+
+<h4>Login</h4>
+
+<ol>
+    <li>Acesse <code>/painel-admin</code></li>
+    <li>Digite a senha configurada em <code>NEXT_PUBLIC_ADMIN_PASSWORD</code></li>
+    <li>Clique em "Entrar"</li>
+</ol>
+
+<h4>Funcionalidades do Painel</h4>
+
+<table>
+    <tr>
+        <th>Função</th>
+        <th>Descrição</th>
+    </tr>
+    <tr>
+        <td>Chamar Senha</td>
+        <td>Chama próxima senha da fila</td>
+    </tr>
+    <tr>
+        <td>Atender</td>
+        <td>Marca senha como atendida</td>
+    </tr>
+    <tr>
+        <td>Visualizar Fila</td>
+        <td>Lista todas as senhas pendentes</td>
+    </tr>
+    <tr>
+        <td>Histórico</td>
+        <td>Senhas atendidas e canceladas</td>
+    </tr>
+    <tr>
+        <td>Limpar Fila</td>
+        <td>Remove todas as senhas do dia</td>
+    </tr>
+</table>
+
+<h3>4.3 Display Público</h3>
+
+<p><strong>Acesso:</strong> <code>/display</code></p>
+
+<ul>
+    <li>Exibe a última senha chamada em destaque</li>
+    <li>Mostra o número do guichê</li>
+    <li>Atualiza automaticamente a cada 3 segundos</li>
+    <li>Ideal para TVs ou monitores públicos</li>
+</ul>
+
+<h3>4.4 Relatórios</h3>
+
+<h4>Estatísticas Disponíveis</h4>
+
+<ul>
+    <li>Total de senhas geradas</li>
+    <li>Senhas atendidas vs pendentes</li>
+    <li>Tempo médio de atendimento</li>
+    <li>Distribuição por tipo (Normal/Prioritária)</li>
+    <li>Gráficos e visualizações</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h2 id="modificacao">5. Guia de Modificação</h2>
+
+<h3>5.1 Alterar Cores do Sistema</h3>
+
+<p><strong>Arquivo:</strong> <code>app/globals.css</code></p>
+
+<pre>
+@theme inline {
+  /* Cores Principais */
+  --color-primary: #FF6B35;        /* Laranja principal */
+  --color-secondary: #0066CC;      /* Azul secundário */
+  
+  /* Cores de Fundo */
+  --color-background: #ffffff;     /* Fundo branco */
+  --color-foreground: #0f172a;     /* Texto escuro */
+  
+  /* Altere aqui para mudar o esquema de cores */
+}
+</pre>
+
+<h3>5.2 Mudar o Logo</h3>
+
+<p><strong>Arquivo:</strong> <code>public/senac-logo.png</code></p>
+
+<div class="success">
+<strong>✅ Logo SENAC Oficial Adicionado</strong><br>
+O logo oficial do SENAC já foi adicionado em <code>public/senac-logo.png</code> e deve aparecer em todas as páginas.
+</div>
+
+<ol>
+    <li>Para substituir, basta trocar o arquivo <code>public/senac-logo.png</code> por seu logo</li>
+    <li>Ou edite os componentes que usam o logo:</li>
+</ol>
+
+<pre>
+// Páginas que usam o logo:
+- app/page.tsx (linha 14)
+- app/gerar-senha/page.tsx (linha 280)
+- app/painel-admin/page.tsx (linha 380)
+- app/display/page.tsx (linha 145)
+- app/relatorios/page.tsx (linha 98)
+
+// Código:
+&lt;Image 
+  src="/senac-logo.png" 
+  alt="Logo SENAC" 
+  width={120} 
+  height={120} 
+/&gt;
+</pre>
+
+<h3>5.3 Alterar Número de Guichês</h3>
+
+<p><strong>Arquivo:</strong> <code>app/painel-admin/page.tsx</code></p>
+
+<pre>
+// Procure por esta linha (aproximadamente linha 150):
+const guiches = [1, 2, 3, 4, 5]
+
+// Modifique para o número desejado:
+const guiches = [1, 2, 3, 4, 5, 6, 7, 8]  // 8 guichês
+// ou
+const guiches = [1, 2, 3]  // 3 guichês
+</pre>
+
+<h3>5.4 Mudar Formato das Senhas</h3>
+
+<p><strong>Arquivo:</strong> <code>app/api/senhas/route.ts</code></p>
+
+<pre>
+// Procure pela função de formatação (linha ~30):
+const numeroFormatado = `${tipo === "normal" ? "N" : "P"}${String(proximoNumero).padStart(3, "0")}`
+
+// Exemplos de modificação:
+
+// Formato: A001, B001
+const numeroFormatado = `${tipo === "normal" ? "A" : "B"}${String(proximoNumero).padStart(3, "0")}`
+
+// Formato: 001-N, 001-P
+const numeroFormatado = `${String(proximoNumero).padStart(3, "0")}-${tipo === "normal" ? "N" : "P"}`
+
+// Formato: 0001 (4 dígitos)
+const numeroFormatado = `${tipo === "normal" ? "N" : "P"}${String(proximoNumero).padStart(4, "0")}`
+</pre>
+
+<h3>5.5 Alterar Senha de Administrador</h3>
+
+<p><strong>Método 1: Variável de Ambiente (Recomendado)</strong></p>
+
+<p>No arquivo <code>.env.local</code>:</p>
+
+<pre>
+NEXT_PUBLIC_ADMIN_PASSWORD=nova_senha_aqui
+</pre>
+
+<p><strong>Método 2: Direto no Código</strong></p>
+
+<p><strong>Arquivo:</strong> <code>lib/auth.ts</code></p>
+
+<pre>
+// Procure por:
+const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "senac2025"
+
+// Modifique para:
+const ADMIN_PASSWORD = "sua_nova_senha"
+</pre>
+
+<h3>5.6 Personalizar Textos e Mensagens</h3>
+
+<p><strong>Página Inicial:</strong> <code>app/page.tsx</code></p>
+
+<pre>
+// Título principal (linha ~50):
+&lt;h1 className="text-4xl font-bold"&gt;
+  Sistema de Senhas - SENAC
+&lt;/h1&gt;
+
+// Subtítulo (linha ~55):
+&lt;p className="text-xl"&gt;
+  Retire sua senha e aguarde ser chamado
+&lt;/p&gt;
+</pre>
+
+<p><strong>Botões:</strong></p>
+
+<pre>
+// Botão Normal (linha ~70):
+&lt;Button&gt;Senha Normal&lt;/Button&gt;
+
+// Botão Prioritário (linha ~80):
+&lt;Button&gt;Senha Prioritária&lt;/Button&gt;
+</pre>
+
+<h3>5.7 Ajustar Tempo de Atualização do Display</h3>
+
+<p><strong>Arquivo:</strong> <code>app/display/page.tsx</code></p>
+
+<pre>
+// Procure por (linha ~40):
+const interval = setInterval(fetchUltimaSenha, 3000) // 3 segundos
+
+// Modifique para:
+const interval = setInterval(fetchUltimaSenha, 5000) // 5 segundos
+// ou
+const interval = setInterval(fetchUltimaSenha, 1000) // 1 segundo
+</pre>
+
+<h3>5.8 Adicionar Novos Tipos de Senha</h3>
+
+<p><strong>Passo 1:</strong> Adicionar botão na página inicial (<code>app/page.tsx</code>)</p>
+
+<pre>
+&lt;Button onClick={() => gerarSenha("express")}&gt;
+  Senha Express
+&lt;/Button&gt;
+</pre>
+
+<p><strong>Passo 2:</strong> Atualizar API (<code>app/api/senhas/route.ts</code>)</p>
+
+<pre>
+// Na formatação da senha:
+const prefixo = tipo === "normal" ? "N" : tipo === "prioritaria" ? "P" : "E"
+const numeroFormatado = `${prefixo}${String(proximoNumero).padStart(3, "0")}`
+</pre>
+
+<p><strong>Passo 3:</strong> Atualizar banco de dados</p>
+
+<pre>
+-- Adicionar novo tipo na tabela
+ALTER TABLE senhas 
+ADD CONSTRAINT check_tipo 
+CHECK (tipo IN ('normal', 'prioritaria', 'express'));
+</pre>
+
+<div class="page-break"></div>
+
+<h2 id="banco">6. Banco de Dados</h2>
+
+<div class="success">
+<strong>✅ Banco de Dados Configurado</strong><br>
+O Supabase está conectado e todas as tabelas foram criadas automaticamente.
+</div>
+
+<h3>Estrutura das Tabelas</h3>
+
+<h4>Tabela: <code>senhas</code></h4>
+
+<table>
+    <tr>
+        <th>Campo</th>
+        <th>Tipo</th>
+        <th>Descrição</th>
+    </tr>
+    <tr>
+        <td>id</td>
+        <td>UUID</td>
+        <td>Identificador único (chave primária)</td>
+    </tr>
+    <tr>
+        <td>numero</td>
+        <td>TEXT</td>
+        <td>Número da senha (ex: N001, P001)</td>
+    </tr>
+    <tr>
+        <td>tipo</td>
+        <td>TEXT</td>
+        <td>Tipo: 'normal' ou 'prioritaria'</td>
+    </tr>
+    <tr>
+        <td>status</td>
+        <td>TEXT</td>
+        <td>Status: 'aguardando', 'chamada', 'atendida'</td>
+    </tr>
+    <tr>
+        <td>guiche</td>
+        <td>INTEGER</td>
+        <td>Número do guichê (1-10)</td>
+    </tr>
+    <tr>
+        <td>created_at</td>
+        <td>TIMESTAMPTZ</td>
+        <td>Data/hora de criação (automático)</td>
+    </tr>
+    <tr>
+        <td>chamada_at</td>
+        <td>TIMESTAMPTZ</td>
+        <td>Data/hora da chamada</td>
+    </tr>
+    <tr>
+        <td>atendida_at</td>
+        <td>TIMESTAMPTZ</td>
+        <td>Data/hora do atendimento</td>
+    </tr>
+</table>
+
+<h4>Tabela: <code>audit_logs</code></h4>
+
+<table>
+    <tr>
+        <th>Campo</th>
+        <th>Tipo</th>
+        <th>Descrição</th>
+    </tr>
+    <tr>
+        <td>id</td>
+        <td>UUID</td>
+        <td>Identificador único</td>
+    </tr>
+    <tr>
+        <td>action</td>
+        <td>TEXT</td>
+        <td>Ação realizada</td>
+    </tr>
+    <tr>
+        <td>details</td>
+        <td>JSONB</td>
+        <td>Detalhes da ação</td>
+    </tr>
+    <tr>
+        <td>created_at</td>
+        <td>TIMESTAMPTZ</td>
+        <td>Data/hora do log</td>
+    </tr>
+</table>
+
+<h4>Tabela: <code>settings</code></h4>
+
+<table>
+    <tr>
+        <th>Campo</th>
+        <th>Tipo</th>
+        <th>Descrição</th>
+    </tr>
+    <tr>
+        <td>id</td>
+        <td>UUID</td>
+        <td>Identificador único</td>
+    </tr>
+    <tr>
+        <td>key</td>
+        <td>TEXT</td>
+        <td>Chave da configuração</td>
+    </tr>
+    <tr>
+        <td>value</td>
+        <td>JSONB</td>
+        <td>Valor da configuração</td>
+    </tr>
+    <tr>
+        <td>updated_at</td>
+        <td>TIMESTAMPTZ</td>
+        <td>Última atualização</td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<h2 id="deploy">7. Deploy e Produção</h2>
+
+<h3>7.1 Deploy na Vercel (Recomendado)</h3>
+
+<p><strong>Método 1: Direto do v0 (Mais Fácil)</strong></p>
+
+<div class="success">
+<strong>✅ Todas as Variáveis Já Configuradas</strong><br>
+Se você fizer deploy direto do v0, todas as variáveis de ambiente do Supabase já estarão configuradas automaticamente.
+</div>
+
+<ol>
+    <li>Clique no botão "Publish" no v0</li>
+    <li>Sistema será automaticamente implantado na Vercel</li>
+    <li>Você receberá uma URL pública</li>
+    <li>Tudo funcionará imediatamente!</li>
+</ol>
+
+<h3>7.2 Configurar Variáveis de Ambiente na Vercel</h3>
+
+<ol>
+    <li>Acesse seu projeto na Vercel</li>
+    <li>Vá em Settings → Environment Variables</li>
+    <li>Adicione as variáveis:</li>
+</ol>
+
+<pre>
+NEXT_PUBLIC_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY
+POSTGRES_URL
+</pre>
+
+<h3>7.3 Domínio Personalizado</h3>
+
+<ol>
+    <li>Na Vercel, vá em Settings → Domains</li>
+    <li>Adicione seu domínio (ex: senhas.suaempresa.com)</li>
+    <li>Configure os DNS conforme instruções</li>
+    <li>Aguarde propagação (até 48h)</li>
+</ol>
+
+<h3>7.4 Checklist de Produção</h3>
+
+<ul>
+    <li>✅ Variáveis de ambiente configuradas</li>
+    <li>✅ Senha de admin configurada (<code>senac2025</code>)</li>
+    <li>✅ Banco de dados Supabase ativo</li>
+    <li>✅ Tabelas criadas no banco (senhas, audit_logs, settings)</li>
+    <li>✅ Logo SENAC adicionado</li>
+    <li>✅ Testes de geração de senha</li>
+    <li>✅ Testes de painel admin</li>
+    <li>✅ Display funcionando</li>
+    <li>✅ Relatórios carregando</li>
+    <li>✅ Sistema de notificações (som + voz)</li>
+    <li>✅ Impressão de senhas</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h2 id="problemas">8. Solução de Problemas</h2>
+
+<h3>Problema: "Variáveis de ambiente do Supabase não configuradas"</h3>
+
+<p><strong>Causas possíveis:</strong></p>
+
+<ul>
+    <li>Variáveis não configuradas no painel lateral (seção "Vars")</li>
+    <li>Arquivo <code>.env.local</code> não criado (desenvolvimento local)</li>
+    <li>Servidor não reiniciado após adicionar variáveis</li>
+</ul>
+
+<p><strong>Solução:</strong></p>
+
+<div class="success">
+<strong>✅ Integração Supabase Conectada</strong><br>
+Se você está usando o v0, a integração Supabase já está conectada. Verifique na seção "Connect" do painel lateral.
+</div>
+
+<ol>
+    <li>No v0: Verifique a seção "Vars" no painel lateral</li>
+    <li>Localmente: Crie o arquivo <code>.env.local</code> com as variáveis</li>
+    <li>Reinicie o servidor: <code>npm run dev</code></li>
+    <li>Limpe o cache do navegador (Ctrl+Shift+Del)</li>
+</ol>
+
+<h3>Problema: "Logo não aparece"</h3>
+
+<p><strong>Solução:</strong></p>
+
+<div class="success">
+<strong>✅ Logo SENAC Adicionado</strong><br>
+O logo oficial do SENAC já foi adicionado em <code>public/senac-logo.png</code> e deve aparecer em todas as páginas.
+</div>
+
+<ol>
+    <li>Verifique se o arquivo <code>public/senac-logo.png</code> existe</li>
+    <li>Limpe o cache do navegador (Ctrl+Shift+Del)</li>
+    <li>Verifique o console do navegador (F12) para erros</li>
+    <li>Certifique-se de que o caminho está correto: <code>/senac-logo.png</code></li>
+</ol>
+
+<h3>Logs e Debugging</h3>
+
+<p>Para ver logs detalhados:</p>
+
+<pre>
+// No navegador
+Pressione F12 → Console
+
+// Logs do Supabase
+console.log("[v0] Supabase URL:", process.env.NEXT_PUBLIC_SUPABASE_URL)
+console.log("[v0] Supabase Key:", process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? "✓" : "✗")
+
+// No servidor (desenvolvimento)
+npm run dev
+// Logs aparecerão no terminal
+</pre>
+
+<div class="note">
+<strong>📝 Debug Logging Ativado</strong><br>
+O sistema agora inclui logs de debug nos clientes Supabase para facilitar o diagnóstico de problemas de conexão.
+</div>
+
+<div class="page-break"></div>
+
+<h2>📝 Changelog - Atualizações Recentes</h2>
+
+<h3>v1.0.0 - Outubro 2025</h3>
+
+<h4>✅ Adicionado</h4>
+
+<ul>
+    <li><strong>Logo SENAC:</strong> Adicionado logo oficial em <code>public/senac-logo.png</code></li>
+    <li><strong>Integração Supabase:</strong> Configuração completa com todas as variáveis de ambiente</li>
+    <li><strong>Debug Logging:</strong> Sistema de logs para diagnóstico nos clientes Supabase</li>
+    <li><strong>Banco de Dados:</strong> 3 tabelas criadas e configuradas:
+        <ul>
+            <li><code>senhas</code> - Gerenciamento de senhas</li>
+            <li><code>audit_logs</code> - Logs de auditoria</li>
+            <li><code>settings</code> - Configurações do sistema</li>
+        </ul>
+    </li>
+    <li><strong>Sistema de Notificações:</strong> Som (beep) + síntese de voz quando senha é chamada</li>
+    <li><strong>Impressão Térmica:</strong> Suporte para impressoras de 58mm</li>
+    <li><strong>Ticker Animado:</strong> Mensagens institucionais rolando na tela</li>
+    <li><strong>Middleware Supabase:</strong> Refresh automático de tokens de autenticação</li>
+</ul>
+
+<h4>🔧 Configurado</h4>
+
+<ul>
+    <li><strong>Variáveis de Ambiente:</strong>
+        <ul>
+            <li><code>NEXT_PUBLIC_SUPABASE_URL</code> ✅</li>
+            <li><code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> ✅</li>
+            <li><code>SUPABASE_SERVICE_ROLE_KEY</code> ✅</li>
+            <li><code>POSTGRES_URL</code> ✅</li>
+        </ul>
+    </li>
+    <li><strong>Autenticação:</strong> Senha padrão <code>senac2025</code> com sessão de 8 horas</li>
+    <li><strong>Design:</strong> Identidade visual SENAC (laranja #FF6B35 e azul #0066CC)</li>
+</ul>
+
+<h4>🎨 Design e UX</h4>
+
+<ul>
+    <li>Layout responsivo mobile-first</li>
+    <li>Componentes shadcn/ui customizados com cores SENAC</li>
+    <li>Animações e transições suaves</li>
+    <li>Acessibilidade (ARIA labels, navegação por teclado)</li>
+    <li>Modo de impressão otimizado</li>
+</ul>
+
+<div class="page-break"></div>
+
+<hr>
+
+<p style="text-align: center; color: #64748b; margin-top: 40px;">
+<strong>Sistema de Gerenciamento de Senhas v1.0 - SENAC</strong><br>
+Desenvolvido com Next.js 15, React 19, Supabase e TypeScript<br>
+✅ Sistema Funcional | ✅ Logo Integrado | ✅ Banco Configurado<br>
+© 2025 SENAC - Todos os direitos reservados
+</p>
+
+</body>
+</html>
